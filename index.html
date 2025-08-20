@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity1 Toggle Switch (Serrano)</title>
+</head>
+<body>
+  <div id="maindiv" style="text-align:center; margin-top:100px; border: 2px solid black; width: 100%; height: 700px; margin: 0 auto;">
+        <p id="myText">Hi I'm Angel!</p>
+        <div id="innerdiv" style="border:2px solid black; width:80%; height:400px; margin:auto;">
+             <p id="aboutmyself" style="text-align:justify; font-size: 25px; padding: 20px;"> 
+                         I’m a 20-year-old BSIT third-year student at Mindoro State University Campus.
+                         I live at Anilao, Bongabong, Oriental Mindoro and I'm a middle child but actually
+                         act as the eldest among my two brothers. I want to be a back-end developer. Honestly,
+                         I can be lazy and impatient when it comes to studying, but I hold on to 
+                         the saying, “If there’s a will, there’s a way.” I think I can make it happen, and 
+                         if not, maybe I’m meant for something. Charot, mema lang po hehehhe
+            </p>  
+        </div>       
+  </div>
+
+  <img id="togglepic" src="ts1.png" alt="switchbtn" onclick="toggleswitch()">
+
+  <script>
+    
+    document.body.style.backgroundColor = "white";
+    document.body.style.fontFamily = "Times New Roman, serif";
+    document.body.style.fontSize = "50px";
+    document.getElementById("myText").style.color = "black";  
+   
+    let toggleimg = document.getElementById("togglepic");
+    toggleimg.style.width = "50px"; 
+    toggleimg.style.position = "fixed";
+    toggleimg.style.top = "20px";
+    toggleimg.style.right = "10px";
+    toggleimg.style.cursor = "pointer"; 
+
+    let istoggledark = false;
+
+    function toggleswitch() {
+      let text = document.getElementById("myText");
+      let mainDiv=document.getElementById("maindiv");
+      let innerDiv=document.getElementById("innerdiv");
+      let AboutMyself =document.getElementById("aboutmyself");
+
+      if (!istoggledark) {
+       
+        document.body.style.backgroundColor = "black";
+        text.style.color = "white";
+        AboutMyself.style.color = "white";
+        mainDiv.style.borderColor = "whitesmoke";
+        innerDiv.style.borderColor = "whitesmoke";
+        toggleimg.src = "ts2.png"; 
+        istoggledark = true;
+      } else {
+    
+        document.body.style.backgroundColor = "white";
+        text.style.color = "black";
+        AboutMyself.style.color = "black";
+        mainDiv.style.borderColor = "black";
+        innerDiv.style.borderColor="black";
+        toggleimg.src = "ts1.png";
+        istoggledark = false; 
+      }
+    }
+  </script>
+</body>
+</html>
